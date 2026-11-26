@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#31433c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Hold the Bucket</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="levels.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="physics.js"></script>
+<script defer src="art.js"></script>
+<script defer src="runner.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<audio id="music" src="fig-leaf-rag.flac" preload="none" loop></audio>
+<main id="shell">
+<div id="stage" aria-label="Hold the Bucket">
+  <canvas id="scene" width="1280" height="720" aria-hidden="true"></canvas>
+  <header id="hud" hidden>
+    <div class="water-card">
+      <span class="bucket-icon" aria-hidden="true"></span>
+      <div class="water-readout">
+        <div class="hud-line"><label id="water-label" for="water">Water</label><strong id="amount">100%</strong></div>
+        <div class="meter"><meter id="water" min="0" max="100" value="100"></meter><i id="target" aria-hidden="true" hidden></i></div>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="hud-line"><label id="level-name" for="route"></label><strong id="distance">0%</strong></div>
+      <progress id="route" max="100" value="0"></progress>
+    </div>
+    <button id="pause" type="button" aria-label="Pause"><span class="pause-icon" aria-hidden="true"></span></button>
+  </header>
+  <section id="panel" aria-labelledby="title" data-screen="menu">
+    <p id="eyebrow"></p>
+    <button id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true" hidden>
+      <span class="speaker-icon" aria-hidden="true"><i></i></span>
+    </button>
+    <h1 id="title">Hold the Bucket</h1>
+    <p id="message"></p>
+    <div id="levels" hidden></div>
+    <div id="actions"></div>
+    <div id="settings" hidden>
+      <label class="difficulty-field" for="difficulty"><span id="difficulty-label">Difficulty</span>
+        <select id="difficulty">
+          <option id="difficulty-easy" value="easy">Easy</option>
+          <option id="difficulty-normal" value="normal" selected>Normal</option>
+          <option id="difficulty-hard" value="hard">Hard</option>
+        </select>
+      </label>
+      <label class="check-field"><input type="checkbox" id="gauge-setting"><span id="gauge-label">Balance gauge</span></label>
+      <label class="language-field" for="language"><span id="language-label">Language</span>
+        <select id="language">
+          <option id="option-ro" value="ro">Romanian</option><option id="option-ru" value="ru">Russian</option>
+          <option id="option-en" value="en" selected hidden disabled>English</option><option id="option-es" value="es">Spanish</option>
+        </select>
+      </label>
+    </div>
+  </section>
+  <dialog id="gauge-dialog" aria-labelledby="gauge-dialog-title" aria-describedby="gauge-joke">
+    <h2 id="gauge-dialog-title">Balance gauge</h2>
+    <p id="gauge-joke">For unserious players. Obviously. 😉</p>
+    <form method="dialog">
+      <button id="gauge-accept" value="enable">OK</button>
+      <button id="gauge-decline" value="decline">Fine, I will play without cheats</button>
+    </form>
+  </dialog>
+</div>
+<footer id="field-notes">
+  <div id="balance" role="meter" aria-label="Balance gauge" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" hidden>
+    <div class="balance-track" aria-hidden="true">
+      <span class="balance-safe"></span><span class="balance-center"></span>
+      <span class="balance-limit balance-limit-left"></span><span class="balance-limit balance-limit-right"></span>
+      <span class="balance-needle"></span>
+    </div>
+  </div>
+  <aside id="keys" aria-label="Controls">
+    <span><kbd>A</kbd> <kbd>D</kbd> <span id="balance-label">Balance</span></span>
+    <span><kbd>S</kbd> <span id="duck-label">Duck</span></span>
+    <span><kbd>M</kbd> <span id="mute-label">Sound</span></span>
+  </aside>
+  <div id="touch-controls" role="group" hidden>
+    <button type="button" data-touch="KeyA">←</button>
+    <button type="button" data-touch="KeyD">→</button>
+    <button type="button" data-touch="KeyS"><span aria-hidden="true">↓</span> <span id="touch-duck">Duck</span></button>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+</footer>
+</main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
